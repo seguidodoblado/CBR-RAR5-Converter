@@ -1,6 +1,6 @@
 """Tema claro/oscuro: el nombre del tema GTK hermano y qué icono usar en cada modo.
 
-Mismo criterio que Comic Identify y Bloguero: el tema hermano se deriva del que tenga el sistema (conservando el
+Mismo criterio que Gnometeca y Bloguero: el tema hermano se deriva del que tenga el sistema (conservando el
 acento: `Mint-Y-Aqua` <-> `Mint-Y-Dark-Aqua`), en oscuro se usan los iconos simbólicos (monocromos, que GTK recolorea) y
 en claro los de color que proporcione el tema de iconos del usuario. No se cambia de tema de iconos: se pide otro nombre.
 """

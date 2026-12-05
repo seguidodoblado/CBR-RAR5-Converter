@@ -22,7 +22,8 @@ def row_text(item) -> str:
         path=item.source, format=item.format.label, status=item.status.label, destination=item.destination)
 
 
-def run_gui() -> None:
+def create_application():
+    """Construye la aplicación GTK sin ejecutarla (las pruebas de interfaz la usan así)."""
     try:
         import gi
         gi.require_version("Gtk", "4.0")
@@ -162,7 +163,8 @@ def run_gui() -> None:
             self._update_summary(added)
 
         def _prepare(self, _button):
-            ready_items = [item for item in self.items if item.status is ConversionStatus.READY]
+            # cada uno con su fila: los omitidos no entran en el lote, pero sí ocupan sitio en la lista
+            ready_items = [(row, item) for row, item in enumerate(self.items) if item.status is ConversionStatus.READY]
             if not ready_items:
                 self.info.set_text(_("No hay archivos RAR4 preparados para convertir.")); return
             self.start_button.set_sensitive(False)
@@ -181,9 +183,9 @@ def run_gui() -> None:
                     GLib.idle_add(self.batch_progress.set_fraction, (index - 1 + value / 100) / total)
                 return update
 
-            for index, item in enumerate(items, 1):
+            for index, (row, item) in enumerate(items, 1):
                 ConversionService(progress=progress_for(index)).convert(item)
-                GLib.idle_add(self._refresh_row, index - 1, item)
+                GLib.idle_add(self._refresh_row, row, item)
             GLib.idle_add(self._batch_done)
 
         def _refresh_row(self, index, item):
@@ -221,4 +223,8 @@ def run_gui() -> None:
                 gtk_settings.set_property("gtk-theme-name", theme_variant(theme_state["system"], chosen))
             Window(self).present()
 
-    App(application_id="io.github.seguidodoblado.CbrRar5Converter").run(None)
+    return App(application_id="io.github.seguidodoblado.CbrRar5Converter")
+
+
+def run_gui() -> None:
+    create_application().run(None)
