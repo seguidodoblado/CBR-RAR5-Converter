@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Añadido
+
+- **Pruebas automáticas de la interfaz** (`tests/test_gui.py` y `tests/gui/`) sobre la ventana real, en un proceso aislado (sin red, servidor X y bus D-Bus propios, HOME/XDG temporales y un `rar` falso): arranque, añadir archivos y carpetas, conversión en su hilo, Preferencias y «Acerca de». Nuevo job *Pruebas de la interfaz* en el CI, del que también depende el CD.
+
 ### Cambiado
 
 - **Documentos en doble idioma:** `CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY` y `SUPPORT` pasan a ser un único fichero con español e inglés (como `CODE_OF_CONDUCT.md`) y desaparecen sus versiones `.en.md`. En el README, el logotipo y los badges van una sola vez.

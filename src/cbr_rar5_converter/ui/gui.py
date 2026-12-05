@@ -22,7 +22,8 @@ def row_text(item) -> str:
         path=item.source, format=item.format.label, status=item.status.label, destination=item.destination)
 
 
-def run_gui() -> None:
+def create_application():
+    """Construye la aplicación GTK sin ejecutarla (las pruebas de interfaz la usan así)."""
     try:
         import gi
         gi.require_version("Gtk", "4.0")
@@ -221,4 +222,8 @@ def run_gui() -> None:
                 gtk_settings.set_property("gtk-theme-name", theme_variant(theme_state["system"], chosen))
             Window(self).present()
 
-    App(application_id="io.github.seguidodoblado.CbrRar5Converter").run(None)
+    return App(application_id="io.github.seguidodoblado.CbrRar5Converter")
+
+
+def run_gui() -> None:
+    create_application().run(None)
