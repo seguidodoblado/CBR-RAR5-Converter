@@ -163,7 +163,8 @@ def create_application():
             self._update_summary(added)
 
         def _prepare(self, _button):
-            ready_items = [item for item in self.items if item.status is ConversionStatus.READY]
+            # cada uno con su fila: los omitidos no entran en el lote, pero sí ocupan sitio en la lista
+            ready_items = [(row, item) for row, item in enumerate(self.items) if item.status is ConversionStatus.READY]
             if not ready_items:
                 self.info.set_text(_("No hay archivos RAR4 preparados para convertir.")); return
             self.start_button.set_sensitive(False)
@@ -182,9 +183,9 @@ def create_application():
                     GLib.idle_add(self.batch_progress.set_fraction, (index - 1 + value / 100) / total)
                 return update
 
-            for index, item in enumerate(items, 1):
+            for index, (row, item) in enumerate(items, 1):
                 ConversionService(progress=progress_for(index)).convert(item)
-                GLib.idle_add(self._refresh_row, index - 1, item)
+                GLib.idle_add(self._refresh_row, row, item)
             GLib.idle_add(self._batch_done)
 
         def _refresh_row(self, index, item):

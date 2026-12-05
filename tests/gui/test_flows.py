@@ -143,8 +143,6 @@ def test_existing_destination_is_not_overwritten(window, monkeypatch, tmp_path):
     assert "Estado: Error" in rows(window)[0]
 
 
-@pytest.mark.xfail(strict=True, reason="Fallo conocido: _run_batch refresca la fila por la posición en el "
-                   "lote de preparados, no en la lista, y pisa la de un archivo omitido anterior")
 def test_rows_after_skipped_files_are_refreshed_in_place(window, monkeypatch, tmp_path):
     skipped = cbr(tmp_path, "a-nuevo.cbr", RAR5_SIGNATURE)
     ready = cbr(tmp_path, "b-viejo.cbr")
